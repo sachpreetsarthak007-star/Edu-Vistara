@@ -1,0 +1,100 @@
+[
+  {
+    "id": "chap-1",
+    "subjectId": "subj-physics-11",
+    "title": "Physical World",
+    "number": 1,
+    "summary": "Introduction to physics, scope, nature and laws of physics."
+  },
+  {
+    "id": "chap-2",
+    "subjectId": "subj-physics-11",
+    "title": "Units and Measurement",
+    "number": 2,
+    "summary": "Units, errors, significant figures and measurement systems."
+  },
+  {
+    "id": "chap-3",
+    "subjectId": "subj-physics-11",
+    "title": "Motion in a Straight Line",
+    "number": 3,
+    "summary": "Basic concepts of kinematics and motion in one dimension."
+  },
+  {
+    "id": "chap-4",
+    "subjectId": "subj-physics-11",
+    "title": "Motion in a Plane",
+    "number": 4,
+    "summary": "Two-dimensional motion, vectors, projectile motion."
+  },
+  {
+    "id": "chap-5",
+    "subjectId": "subj-physics-11",
+    "title": "Laws of Motion",
+    "number": 5,
+    "summary": "Newton's laws, friction, inertial and non-inertial frames."
+  },
+  {
+    "id": "chap-6",
+    "subjectId": "subj-physics-11",
+    "title": "Work, Energy and Power",
+    "number": 6,
+    "summary": "Work, kinetic energy, potential energy and conservation laws."
+  },
+  {
+    "id": "chap-7",
+    "subjectId": "subj-physics-11",
+    "title": "Systems of Particles and Rotational Motion",
+    "number": 7,
+    "summary": "Centre of mass, torque, angular momentum and rigid body rotation."
+  },
+  {
+    "id": "chap-8",
+    "subjectId": "subj-physics-11",
+    "title": "Gravitation",
+    "number": 8,
+    "summary": "Universal law of gravitation, satellites, escape velocity."
+  },
+  {
+    "id": "chap-9",
+    "subjectId": "subj-physics-11",
+    "title": "Mechanical Properties of Solids",
+    "number": 9,
+    "summary": "Elasticity, stress-strain, Young's modulus, shear."
+  },
+  {
+    "id": "chap-10",
+    "subjectId": "subj-physics-11",
+    "title": "Mechanical Properties of Fluids",
+    "number": 10,
+    "summary": "Pressure, Pascal's law, viscosity, buoyancy, surface tension."
+  },
+  {
+    "id": "chap-11",
+    "subjectId": "subj-physics-11",
+    "title": "Thermal Properties of Matter",
+    "number": 11,
+    "summary": "Heat, temperature, thermal expansion, calorimetry."
+  },
+  {
+    "id": "chap-12",
+    "subjectId": "subj-physics-11",
+    "title": "Thermodynamics",
+    "number": 12,
+    "summary": "Laws of thermodynamics, heat engines, refrigerators."
+  },
+  {
+    "id": "chap-13",
+    "subjectId": "subj-physics-11",
+    "title": "Kinetic Theory",
+    "number": 13,
+    "summary": "Behaviour of gases, degrees of freedom, mean free path."
+  },
+  {
+    "id": "chap-14",
+    "subjectId": "subj-physics-11",
+    "title": "Oscillations",
+    "number": 14,
+    "summary": "Simple harmonic motion, energy in SHM, damping and resonance."
+  }
+]

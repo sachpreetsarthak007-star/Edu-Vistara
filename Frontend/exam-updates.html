@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Updates | Edu-Vistara</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header">
+    <div class="container nav-container">
+        <div class="logo"><span class="logo-highlight">Edu</span>-Vistara</div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="study-material.html">Study Material</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="exam-updates.html" class="active">Exam Updates</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+</header>
+
+<!-- PAGE HEADER -->
+<section class="page-section">
+    <div class="container">
+        <h1 class="page-title">Latest Exam Updates</h1>
+        <p class="page-subtitle">JEE • NEET • CBSE Boards • Govt Announcements</p>
+    </div>
+</section>
+
+<!-- UPDATES SECTION -->
+<section class="updates-section">
+    <div class="container">
+
+        <!-- SEARCH BAR -->
+        <div class="updates-search">
+            <input type="text" id="updateSearch" placeholder="Search updates...">
+        </div>
+
+        <!-- UPDATES LIST -->
+        <div id="updatesList" class="updates-grid"></div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-bottom">© <span id="year"></span> Edu-Vistara</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------------------- DUMMY UPDATES DATA ---------------------- */
+const updates = [
+    {
+        title: "JEE Main 2026 – Exam Date Announced",
+        tag: "JEE",
+        desc: "NTA has officially released the exam date for JEE Main 2026 Session 1.",
+        date: "10 Dec 2025"
+    },
+    {
+        title: "NEET 2026 Syllabus Reduced",
+        tag: "NEET",
+        desc: "Several chapters removed from the Biology and Chemistry syllabus.",
+        date: "02 Dec 2025"
+    },
+    {
+        title: "CBSE Class 12 Board Papers Pattern Changed",
+        tag: "CBSE",
+        desc: "New question pattern introduced with higher competency-based questions.",
+        date: "28 Nov 2025"
+    },
+    {
+        title: "JEE Main 2026 Registration Opening Soon",
+        tag: "JEE",
+        desc: "Application forms expected to open within the next week.",
+        date: "05 Dec 2025"
+    }
+];
+
+/* ---------------------- DISPLAY UPDATES ---------------------- */
+const updatesList = document.getElementById("updatesList");
+
+function displayUpdates(list) {
+    updatesList.innerHTML = "";
+
+    list.forEach(update => {
+        const card = document.createElement("div");
+        card.classList.add("update-card");
+
+        card.innerHTML = `
+            <span class="update-tag">${update.tag}</span>
+            <h3>${update.title}</h3>
+            <p>${update.desc}</p>
+            <div class="update-bottom">
+                <span class="update-date">${update.date}</span>
+                <a href="#" class="btn-secondary small-btn">Read More</a>
+            </div>
+        `;
+
+        updatesList.appendChild(card);
+    });
+}
+
+displayUpdates(updates);
+
+/* ---------------------- SEARCH FUNCTION ---------------------- */
+document.getElementById("updateSearch").addEventListener("keyup", (e) => {
+    const keyword = e.target.value.toLowerCase();
+
+    const filtered = updates.filter(u =>
+        u.title.toLowerCase().includes(keyword) ||
+        u.desc.toLowerCase().includes(keyword) ||
+        u.tag.toLowerCase().includes(keyword)
+    );
+
+    displayUpdates(filtered);
+});
+</script>
+
+</body>
+</html>

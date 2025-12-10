@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Edu-Vistara</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-highlight">Edu</span>-Vistara
+            </div>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="study-material.html">Notes</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="exam-updates.html">Updates</a>
+                <a href="#" class="btn-nav">Logout</a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- DASHBOARD SECTION -->
+    <section class="dashboard-section">
+        <div class="container dashboard-container">
+
+            <!-- LEFT: USER PANEL -->
+            <div class="dash-left">
+                <div class="dash-card user-card">
+                    <h2>Hi, Student 👋</h2>
+                    <p>Class 11 · JEE Target</p>
+
+                    <div class="user-stats">
+                        <div class="stat-box">
+                            <h3>12</h3>
+                            <p>Quizzes Taken</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>82%</h3>
+                            <p>Avg Score</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>5</h3>
+                            <p>Weak Topics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3>Continue Learning</h3>
+                    <p>You last studied:</p>
+                    <div class="continue-box">
+                        <h4>Physics – Kinematics</h4>
+                        <a href="study-material.html" class="btn-primary small-btn">Resume</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: MAIN PANEL -->
+            <div class="dash-right">
+
+                <div class="dash-card">
+                    <h3>Recommended for You</h3>
+                    <div class="recommend-grid">
+
+                        <div class="rec-item">
+                            <h4>Electrostatics – Notes</h4>
+                            <p>Based on your weak topics</p>
+                            <a href="study-material.html" class="btn-secondary small-btn">Open</a>
+                        </div>
+
+                        <div class="rec-item">
+                            <h4>Motion in 1D – Quiz</h4>
+                            <p>Your last score: 60%</p>
+                            <a href="quizzes.html" class="btn-secondary small-btn">Try Again</a>
+                        </div>
+
+                        <div class="rec-item">
+                            <h4>NEET Biology – Basics</h4>
+                            <p>Suggested starter course</p>
+                            <a href="courses.html" class="btn-secondary small-btn">View</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3>Latest Exam Updates</h3>
+                    <div class="updates-list">
+                        <div class="update-item">
+                            <h4>JEE Main 2026 Form Release</h4>
+                            <p>Forms expected soon. Start preparing documents.</p>
+                        </div>
+
+                        <div class="update-item">
+                            <h4>NEET Syllabus Change</h4>
+                            <p>Some chapters removed. Check update section.</p>
+                        </div>
+                    </div>
+
+                    <a href="exam-updates.html" class="btn-primary small-btn">View All Updates</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

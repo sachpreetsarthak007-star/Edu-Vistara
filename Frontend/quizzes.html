@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes | Edu-Vistara</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header">
+    <div class="container nav-container">
+        <div class="logo"><span class="logo-highlight">Edu</span>-Vistara</div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="study-material.html">Study Material</a>
+            <a href="quizzes.html" class="active">Quizzes</a>
+            <a href="exam-updates.html">Exam Updates</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+</header>
+
+<!-- PAGE HEADER -->
+<section class="page-section">
+    <div class="container">
+        <h1 class="page-title">Quizzes</h1>
+        <p class="page-subtitle">Select subject & chapter → start MCQ quiz.</p>
+    </div>
+</section>
+
+<!-- QUIZ FILTER + QUIZ ENGINE -->
+<section class="quiz-section">
+    <div class="container">
+
+        <!-- FILTER PANEL -->
+        <div class="quiz-filter">
+
+            <div class="filter-box">
+                <label>Select Subject</label>
+                <select id="quizSubject">
+                    <option value="">Choose Subject</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Maths</option>
+                    <option>Biology</option>
+                </select>
+            </div>
+
+            <div class="filter-box">
+                <label>Select Chapter</label>
+                <select id="quizChapter">
+                    <option value="">Choose Chapter</option>
+                </select>
+            </div>
+
+            <button id="startQuizBtn" class="btn-primary">Start Quiz</button>
+        </div>
+
+        <!-- QUIZ BOX -->
+        <div id="quizBox" class="quiz-box hidden">
+            <h2 id="quizTitle">Quiz</h2>
+
+            <div id="questionContainer"></div>
+
+            <button id="submitQuizBtn" class="btn-primary small-btn">Submit</button>
+        </div>
+
+        <!-- RESULT BOX -->
+        <div id="resultBox" class="quiz-result hidden">
+            <h2>Your Score</h2>
+            <p id="scoreText">0 / 0</p>
+            <button id="retryQuizBtn" class="btn-secondary small-btn">Try Again</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-bottom">© <span id="year"></span> Edu-Vistara</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------------------- DUMMY QUIZ DATA ---------------------- */
+const quizData = {
+    Physics: {
+        "Motion": [
+            {
+                q: "What is the SI unit of speed?",
+                options: ["m/s", "km/h", "m²/s", "Newton"],
+                correct: 0
+            },
+            {
+                q: "If distance increases and time remains constant, speed:",
+                options: ["Decreases", "Increases", "Becomes zero", "Remains same"],
+                correct: 1
+            }
+        ],
+        "Kinematics": [
+            {
+                q: "Acceleration is the rate of change of:",
+                options: ["Displacement", "Force", "Velocity", "Speed"],
+                correct: 2
+            }
+        ]
+    },
+
+    Chemistry: {
+        "Chemical Reactions": [
+            {
+                q: "Which gas is released during a metal + acid reaction?",
+                options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"],
+                correct: 1
+            }
+        ]
+    },
+
+    Maths: {
+        "Algebra": [
+            {
+                q: "Value of (a + b)² is?",
+                options: ["a² + b²", "a² + 2ab + b²", "ab + ba", "None"],
+                correct: 1
+            }
+        ]
+    }
+};
+
+
+/* ---------------------- LOAD CHAPTERS ---------------------- */
+const quizSubject = document.getElementById("quizSubject");
+const quizChapter = document.getElementById("quizChapter");
+
+quizSubject.addEventListener("change", () => {
+    quizChapter.innerHTML = "<option value=''>Choose Chapter</option>";
+
+    const subject = quizSubject.value;
+    if (quizData[subject]) {
+        Object.keys(quizData[subject]).forEach(ch => {
+            const opt = document.createElement("option");
+            opt.textContent = ch;
+            quizChapter.appendChild(opt);
+        });
+    }
+});
+
+
+/* ---------------------- START QUIZ ---------------------- */
+const startBtn = document.getElementById("startQuizBtn");
+const quizBox = document.getElementById("quizBox");
+const questionContainer = document.getElementById("questionContainer");
+const submitBtn = document.getElementById("submitQuizBtn");
+
+let currentQuestions = [];
+
+startBtn.onclick = () => {
+    const subject = quizSubject.value;
+    const chapter = quizChapter.value;
+
+    if (!subject || !chapter) {
+        alert("Please select subject & chapter.");
+        return;
+    }
+
+    currentQuestions = quizData[subject][chapter];
+
+    document.getElementById("quizTitle").textContent = subject + " – " + chapter;
+
+    questionContainer.innerHTML = "";
+
+    currentQuestions.forEach((item, index) => {
+        const qBox = document.createElement("div");
+        qBox.classList.add("quiz-question");
+
+        qBox.innerHTML = `
+            <h3>Q${index + 1}. ${item.q}</h3>
+            <div class="quiz-options">
+                ${item.options
+                    .map(
+                        (opt, i) =>
+                            `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`
+                    )
+                    .join("")}
+            </div>
+        `;
+        questionContainer.appendChild(qBox);
+    });
+
+    quizBox.classList.remove("hidden");
+    document.getElementById("resultBox").classList.add("hidden");
+};
+
+
+/* ---------------------- SUBMIT QUIZ ---------------------- */
+submitBtn.onclick = () => {
+    let score = 0;
+
+    currentQuestions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === q.correct) {
+            score++;
+        }
+    });
+
+    document.getElementById("scoreText").textContent = `${score} / ${currentQuestions.length}`;
+
+    quizBox.classList.add("hidden");
+    document.getElementById("resultBox").classList.remove("hidden");
+};
+
+
+/* ---------------------- RETRY ---------------------- */
+document.getElementById("retryQuizBtn").onclick = () => {
+    quizBox.classList.remove("hidden");
+    document.getElementById("resultBox").classList.add("hidden");
+};
+</script>
+
+</body>
+</html>
+
